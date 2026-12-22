@@ -17,6 +17,30 @@
     "global": {
       "$ref": "#/definitions/freeFormObject"
     },
+    "sharedEnvironment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "env": {
+          "$ref": "#/definitions/containerEnv"
+        },
+        "envFrom": {
+          "$ref": "#/definitions/freeFormArray"
+        },
+        "envConfigmaps": {
+          "$ref": "#/definitions/freeFormArray"
+        },
+        "envSecrets": {
+          "$ref": "#/definitions/freeFormArray"
+        },
+        "envsFromConfigmap": {
+          "$ref": "#/definitions/freeFormObject"
+        },
+        "envsFromSecret": {
+          "$ref": "#/definitions/freeFormObject"
+        }
+      }
+    },
     "workloadMode": {
       "type": "string",
       "enum": ["auto", "deployment", "daemonset", "pod", "statefulset", "batch", "job", "cronjob", "hook", "none", "jobs", "jobs-only", "jobsonly"]
@@ -127,6 +151,12 @@
         },
         "apiVersions": {
           "$ref": "#/definitions/apiVersionOverrideMap"
+        },
+        "envsFromConfigmap": {
+          "$ref": "#/definitions/freeFormObject"
+        },
+        "envsFromSecret": {
+          "$ref": "#/definitions/freeFormObject"
         },
         "volumes": {
           "anyOf": [
@@ -569,6 +599,9 @@
           "$ref": "#/definitions/stringValue"
         },
         "terminationMessagePolicy": {
+          "$ref": "#/definitions/stringValue"
+        },
+        "restartPolicy": {
           "$ref": "#/definitions/stringValue"
         },
         "command": {
@@ -1401,6 +1434,13 @@
           "type": ["object", "null"],
           "additionalProperties": true,
           "properties": {
+            "inheritSharedEnvironment": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": ["containers", "initContainers"]
+              }
+            },
             "volumeMounts": {
               "$ref": "#/definitions/volumeMountListOrMap"
             },

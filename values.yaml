@@ -10,6 +10,10 @@ kubeVersion: ""
 # -- Restrict rendered workload controllers: `auto`, `deployment`, `daemonset`, `pod`, `statefulset`, `batch`, `job`, `cronjob`, `hook`, or `none`.
 workloadMode: auto
 
+# -- Environment defaults for explicitly selected container groups only.
+# Example: deploymentsGeneral.inheritSharedEnvironment: [containers]
+sharedEnvironment: {}
+
 # -- Shared GitOps metadata and controller-specific annotations/labels.
 gitops:
   # -- Labels applied to all rendered resources.
